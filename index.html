@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Casino Reels</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="reels-container">
+        <!-- Top overlay with app title -->
+        <div class="top-overlay">
+            <h1 class="app-title">🎰 Casino Reels</h1>
+            <button class="menu-btn" id="menuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Video reels container -->
+        <div class="video-feed" id="videoFeed">
+            <!-- Current video reel -->
+            <div class="video-reel active" id="currentReel">
+                <div class="video-container widget-container">
+                    <iframe 
+                        id="replayFrame"
+                        class="widget-frame"
+                        src=""
+                        frameborder="0"
+                        scrolling="no"
+                        allowfullscreen
+                        title="Casino Replay"
+                    >
+                    </iframe>
+                    <div id="placeholder" class="placeholder active">
+                        <div class="placeholder-content">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5,3 19,12 5,21"></polygon>
+                            </svg>
+                            <h3>Tap to load a replay</h3>
+                            <p>Enter a round ID to get started</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side overlay controls -->
+                <div class="side-controls">
+                    <button class="control-btn reload-btn" id="reloadBtn" title="Reload">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23,4 23,10 17,10"></polyline>
+                            <path d="M20.49,15a9,9,0,1,1-2.12-9.36L23,10"></path>
+                        </svg>
+                    </button>
+                    <button class="control-btn fullscreen-btn" id="fullscreenBtn" title="Fullscreen">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8,3H5A2,2,0,0,0,3,5V8"></path>
+                            <path d="M21,8V5a2,2,0,0,0-2-2H16"></path>
+                            <path d="M16,21h3a2,2,0,0,0,2-2V16"></path>
+                            <path d="M3,16v3a2,2,0,0,0,2,2H8"></path>
+                        </svg>
+                    </button>
+                    <button class="control-btn new-window-btn" id="newWindowBtn" title="New Window">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18,13v6a2,2,0,0,1-2,2H5a2,2,0,0,1-2-2V8A2,2,0,0,1,5,6h6"></path>
+                            <polyline points="15,3 21,3 21,9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Bottom overlay with round info -->
+                <div class="bottom-overlay">
+                    <div class="round-info" id="roundInfo">
+                        <h4 class="round-title">Ready to play</h4>
+                        <p class="round-description">Enter a round ID to view casino replay</p>
+                        <div class="video-counter" style="display: none; margin-top: 8px; font-size: 0.9rem; opacity: 0.8;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input overlay (hidden by default) -->
+        <div class="input-overlay" id="inputOverlay">
+            <div class="input-modal">
+                <div class="input-header">
+                    <h3>Enter Round ID</h3>
+                    <button class="close-btn" id="closeInputBtn">×</button>
+                </div>
+                <div class="input-content">
+                    <input 
+                        type="text" 
+                        id="roundId" 
+                        placeholder="e.g., 1234567890"
+                        autocomplete="off"
+                    >
+                    <button id="loadReplay" class="load-btn">Load Replay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation hint -->
+        <div class="nav-hint" id="navHint">
+            <p>Swipe up for more replays</p>
+            <div class="hint-arrow">↑</div>
+        </div>
+    </div>
+    
+    <script src="script.js?v=3"></script>
+</body>
+</html>

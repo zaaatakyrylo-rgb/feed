@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Casino Replay 67228041019190 - Mobile Vertical</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles for mobile vertical layout */
+        body {
+            overflow: hidden;
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .mobile-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mobile-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: var(--radius-md);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .mobile-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .mobile-btn svg {
+            color: var(--text-white);
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Widget Container */
+        .widget-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .widget-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Registration CTA */
+        .registration-cta {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--border-light);
+            padding: 12px 16px;
+        }
+
+        /* Mobile Footer */
+        .mobile-footer {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--border-light);
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .round-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .round-id {
+            color: var(--primary-blue);
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Hide header and footer in fullscreen mode */
+        .fullscreen-mode .mobile-header,
+        .fullscreen-mode .mobile-footer {
+            display: none;
+        }
+
+        /* Responsive adjustments for portrait */
+        @media (orientation: portrait) {
+            .mobile-header {
+                padding: 15px 20px;
+            }
+            
+            .header-title {
+                font-size: 1rem;
+            }
+            
+            .mobile-footer {
+                padding: 15px 20px;
+            }
+            
+            .footer-content {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Landscape mode - minimize UI */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .mobile-header {
+                padding: 8px 12px;
+            }
+            
+            .header-title {
+                font-size: 0.8rem;
+            }
+            
+            .mobile-footer {
+                padding: 8px 12px;
+            }
+            
+            .footer-content {
+                font-size: 0.7rem;
+            }
+
+            .registration-cta {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container" id="mobileContainer">
+        <!-- Mobile Header -->
+        <div class="mobile-header page-header">
+            <div class="header-title">
+                🎰 Round <span class="round-id">67228041019190</span>
+            </div>
+            
+            <!-- Mobile Controls -->
+            <div class="mobile-controls">
+                <button class="mobile-btn btn-icon" id="reloadBtn" title="Reload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23,4 23,10 17,10"></polyline>
+                        <path d="M20.49,15a9,9,0,1,1-2.12-9.36L23,10"></path>
+                    </svg>
+                </button>
+                <button class="mobile-btn btn-icon" id="fullscreenBtn" title="Fullscreen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8,3H5A2,2,0,0,0,3,5V8"></path>
+                        <path d="M21,8V5a2,2,0,0,0-2-2H16"></path>
+                        <path d="M16,21h3a2,2,0,0,0,2-2V16"></path>
+                        <path d="M3,16v3a2,2,0,0,0,2,2H8"></path>
+                    </svg>
+                </button>
+                <button class="mobile-btn btn-icon" id="newWindowBtn" title="New Window">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18,13v6a2,2,0,0,1-2,2H5a2,2,0,0,1-2-2V8A2,2,0,0,1,5,6h6"></path>
+                        <polyline points="15,3 21,3 21,9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Widget Container -->
+        <div class="widget-container">
+            <iframe 
+                class="widget-frame" 
+                id="widgetFrame"
+                src="widget.html?roundId=67228041019190"
+                title="Casino Replay Widget"
+                allowfullscreen
+            ></iframe>
+            
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <!-- Registration CTA -->
+        <div class="registration-cta">
+            <button class="btn btn-accent w-full" id="registrationCTA">
+                <span class="cta-icon">🎰</span>
+                <span class="cta-text">Join Now & Play</span>
+                <span class="cta-subtitle">Get your welcome bonus!</span>
+            </button>
+        </div>
+
+        <!-- Mobile Footer -->
+        <div class="mobile-footer page-footer">
+            <div class="footer-content">
+                <div class="round-info">
+                    <div class="status-indicator"></div>
+                    <span>Live Replay</span>
+                </div>
+                <div>Pragmatic Play • Mobile Optimized</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal registration-modal" id="registrationModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Join the Action!</h2>
+                <button class="modal-close" id="closeModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Create your account and start playing with exclusive bonuses!</p>
+                <form class="form" id="registrationForm">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input class="form-input" type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input class="form-input" type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">
+                        <span>Create Account</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p class="terms-text">By creating an account, you agree to our Terms of Service and Privacy Policy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const widgetFrame = document.getElementById('widgetFrame');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const mobileContainer = document.getElementById('mobileContainer');
+        const reloadBtn = document.getElementById('reloadBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const newWindowBtn = document.getElementById('newWindowBtn');
+
+        // Auto-hide loading overlay
+        widgetFrame.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Reload functionality
+        reloadBtn.addEventListener('click', () => {
+            widgetFrame.src = widgetFrame.src;
+            loadingOverlay.classList.remove('hidden');
+        });
+
+        // Fullscreen functionality
+        fullscreenBtn.addEventListener('click', () => {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+                mobileContainer.classList.remove('fullscreen-mode');
+            } else {
+                document.documentElement.requestFullscreen();
+                mobileContainer.classList.add('fullscreen-mode');
+            }
+        });
+
+        // New window functionality
+        newWindowBtn.addEventListener('click', () => {
+            window.open('widget.html?roundId=67228041019190', '_blank', 'width=1200,height=800');
+        });
+
+        // Handle fullscreen change
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                mobileContainer.classList.remove('fullscreen-mode');
+            }
+        });
+
+        // Registration modal functionality
+        const registrationCTA = document.getElementById('registrationCTA');
+        const registrationModal = document.getElementById('registrationModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const registrationForm = document.getElementById('registrationForm');
+
+        // Open registration modal
+        function openRegistrationModal() {
+            registrationModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Focus on first input
+            setTimeout(() => {
+                const emailInput = document.getElementById('email');
+                if (emailInput) emailInput.focus();
+            }, 300);
+        }
+
+        // Close registration modal
+        function closeRegistrationModal() {
+            registrationModal.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Reset form
+            registrationForm.reset();
+        }
+
+        // Handle form submission
+        function handleRegistrationSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(registrationForm);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            // Basic validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Simulate registration process
+            const submitBtn = registrationForm.querySelector('.btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<span>Creating Account...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Account created successfully for ${email}!`);
+                closeRegistrationModal();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Event listeners for registration modal
+        registrationCTA.addEventListener('click', openRegistrationModal);
+        closeModal.addEventListener('click', closeRegistrationModal);
+        modalOverlay.addEventListener('click', closeRegistrationModal);
+        registrationForm.addEventListener('submit', handleRegistrationSubmit);
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && registrationModal.classList.contains('active')) {
+                closeRegistrationModal();
+            }
+        });
+
+        // Optimize for portrait orientation
+        function detectOrientation() {
+            if (window.innerWidth > window.innerHeight) {
+                console.log('Landscape detected - UI minimized for better viewing');
+            } else {
+                console.log('Portrait detected - optimized for vertical mobile viewing');
+            }
+        }
+
+        window.addEventListener('orientationchange', detectOrientation);
+        window.addEventListener('resize', detectOrientation);
+        detectOrientation();
+
+        // Auto-scroll to widget on mobile
+        function scrollToWidget() {
+            const widget = document.querySelector('.widget-container');
+            if (widget && window.innerHeight < 600) {
+                widget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Initialize mobile optimizations
+        setTimeout(scrollToWidget, 1000);
+
+        console.log('🎰 Mobile Vertical Casino Replay Loaded!');
+        console.log('Round ID: 67228041019190');
+        console.log('URL: ' + window.location.href);
+    </script>
+</body>
+</html>

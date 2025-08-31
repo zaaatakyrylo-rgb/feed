@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Replay - Round 67228041019190</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles for embed layout */
+        .page-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .page-header {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            text-align: center;
+            background: var(--bg-overlay);
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .page-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            font-weight: 400;
+            margin: 2px 0 0 0;
+        }
+
+        .left-info,
+        .right-info {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-light);
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-info {
+            border-right: none;
+        }
+
+        .right-info {
+            border-left: none;
+        }
+
+        .info-section h3 {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-section p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .info-highlight {
+            color: var(--text-white);
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .widget-wrapper {
+            flex: 1;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .widget-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .page-footer {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            background: var(--bg-overlay);
+            padding: 4px 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .page-footer p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .url-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--bg-card);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            overflow: hidden;
+        }
+
+        .url-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .copy-btn {
+            background: var(--border-light);
+            border: none;
+            color: var(--text-white);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all var(--transition-normal);
+        }
+
+        .copy-btn:hover {
+            background: var(--border-medium);
+        }
+
+        .copy-btn.copied {
+            background: var(--accent-green);
+        }
+
+        /* Mobile Landscape/Horizontal Optimization */
+        @media (max-width: 1024px) {
+            .left-info, .right-info {
+                width: 220px;
+                padding: 12px;
+            }
+            
+            .info-section h3 {
+                font-size: 0.9rem;
+            }
+            
+            .info-section p {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Mobile Horizontal Focus - Hide sidebars, full width widget */
+        @media (max-width: 768px), (max-height: 500px) {
+            .left-info, .right-info {
+                display: none;
+            }
+
+            .widget-wrapper {
+                width: 100vw;
+                height: 100vh;
+            }
+
+            .page-header {
+                top: 5px;
+                padding: 5px 15px;
+            }
+
+            .page-title {
+                font-size: 1rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.7rem;
+            }
+
+            .page-footer {
+                bottom: 5px;
+                font-size: 0.6rem;
+                padding: 2px 8px;
+            }
+        }
+
+        /* Specific mobile horizontal/landscape optimization */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .page-header {
+                display: none;
+            }
+            
+            .page-footer {
+                display: none;
+            }
+            
+            .left-info, .right-info {
+                display: none;
+            }
+            
+            .widget-wrapper {
+                width: 100vw;
+                height: 100vh;
+            }
+        }
+
+        /* Portrait mobile - also optimize */
+        @media (max-width: 480px) {
+            .left-info, .right-info {
+                display: none;
+            }
+
+            .widget-wrapper {
+                width: 100vw;
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">🎰 Casino Replay Viewer</h1>
+            <p class="page-subtitle">Embedded widget displaying round 67228041019190</p>
+        </div>
+
+        <!-- Left Info Panel -->
+        <div class="left-info">
+            <div class="info-section">
+                <h3>🎲 Round Information</h3>
+                <p>Round ID: <span class="info-highlight">67228041019190</span></p>
+                <p>Status: <span class="info-highlight">Auto-loaded</span></p>
+                <p>Provider: Pragmatic Play</p>
+                <p>Mode: Demo/Replay</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>🎮 Controls</h3>
+                <p>• Reload replay</p>
+                <p>• Open in new window</p>
+                <p>• Fullscreen support</p>
+                <p>• Mobile optimized</p>
+            </div>
+        </div>
+
+        <!-- Widget Container -->
+        <div class="widget-wrapper">
+            <iframe 
+                class="widget-frame" 
+                src="widget.html?roundId=67228041019190"
+                title="Casino Replay Widget"
+                allowfullscreen
+            ></iframe>
+            
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <!-- Right Info Panel -->
+        <div class="right-info">
+            <div class="info-section">
+                <h3>🔗 Share & Embed</h3>
+                <p>Copy the direct link below to share this replay with others.</p>
+                <div class="url-display">
+                    <span class="url-text" id="urlText">Loading URL...</span>
+                    <button class="copy-btn" id="copyBtn" onclick="copyUrl()">Copy</button>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>ℹ️ Usage</h3>
+                <p>This widget can be embedded in websites using iframe tags.</p>
+                <p>Perfect for casino platforms and game reviews.</p>
+                <p>Responsive design works on all devices.</p>
+            </div>
+        </div>
+
+        <!-- Page Footer -->
+        <div class="page-footer">
+            <p>🎰 Casino Replay Widget • Powered by Pragmatic Play • <a href="url-generator.html" style="color: var(--primary-blue);">Generate More URLs</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Generate the current page URL
+        function generateCurrentUrl() {
+            const baseUrl = window.location.origin + window.location.pathname;
+            return baseUrl;
+        }
+
+        // Copy URL to clipboard
+        function copyUrl() {
+            const urlText = document.getElementById('urlText').textContent;
+            const copyBtn = document.getElementById('copyBtn');
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(urlText).then(() => {
+                    copyBtn.textContent = 'Copied!';
+                    copyBtn.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Copy';
+                        copyBtn.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopyTextToClipboard(urlText);
+                });
+            } else {
+                fallbackCopyTextToClipboard(urlText);
+            }
+        }
+
+        // Fallback copy method for older browsers
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                const copyBtn = document.getElementById('copyBtn');
+                
+                if (successful) {
+                    copyBtn.textContent = 'Copied!';
+                    copyBtn.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Copy';
+                        copyBtn.classList.remove('copied');
+                    }, 2000);
+                } else {
+                    copyBtn.textContent = 'Failed';
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Initialize page
+        function initPage() {
+            // Set the URL in the display
+            const currentUrl = generateCurrentUrl();
+            document.getElementById('urlText').textContent = currentUrl;
+            
+            // Hide loading overlay after widget loads
+            const widgetFrame = document.querySelector('.widget-frame');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            widgetFrame.addEventListener('load', () => {
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                }, 1000);
+            });
+            
+            // Set page title with round ID
+            document.title = 'Casino Replay - Round 67228041019190';
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPage);
+        } else {
+            initPage();
+        }
+
+        console.log('🎰 Casino Replay Embed Page Loaded!');
+        console.log('Direct URL: ' + generateCurrentUrl());
+    </script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Machine Replay</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles for slot machine */
+        body {
+            background: var(--bg-dark);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), #1e40af);
+            border-radius: var(--radius-lg);
+            color: var(--text-white);
+        }
+
+        .game-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .slot-machine {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slot-machine::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent-gold), var(--primary-blue), var(--accent-gold));
+            border-radius: var(--radius-lg);
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .reels-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reel {
+            width: 100px;
+            height: 120px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 215, 0, 0.1) 50%, transparent 100%);
+            animation: reelSpin 2s ease-in-out infinite;
+        }
+
+        @keyframes reelSpin {
+            0%, 100% {
+                transform: translateY(-100%);
+            }
+            50% {
+                transform: translateY(100%);
+            }
+        }
+
+        .payout-display {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-green), #10b981);
+            border-radius: var(--radius-lg);
+            color: var(--text-white);
+        }
+
+        .payout-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .payout-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-white);
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .control-button {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .control-button.primary {
+            background: linear-gradient(135deg, var(--primary-blue), #2563eb);
+            color: var(--text-white);
+        }
+
+        .control-button.primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .control-button.secondary {
+            background: var(--bg-light);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .control-button.secondary:hover {
+            background: var(--primary-blue);
+            color: var(--text-white);
+            border-color: var(--primary-blue);
+        }
+
+        .registration-cta {
+            background: linear-gradient(135deg, var(--accent-gold), #f59e0b);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        .cta-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-description {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: var(--text-dark);
+            color: var(--accent-gold);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 0.875rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Registration Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-light);
+            color: var(--text-white);
+            font-size: 0.875rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), #2563eb);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 0.875rem;
+            color: var(--text-white);
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .game-container {
+                margin: 0;
+                border-radius: 0;
+                padding: 0.75rem;
+            }
+            
+            .game-title {
+                font-size: 1.5rem;
+            }
+            
+            .reel {
+                width: 80px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .payout-amount {
+                font-size: 2rem;
+            }
+            
+            .game-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-button {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .reels-container {
+                gap: 0.25rem;
+            }
+            
+            .reel {
+                width: 70px;
+                height: 90px;
+                font-size: 2rem;
+            }
+            
+            .game-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">Slot Machine Replay</h1>
+            <p class="game-subtitle">Round #67228041019190</p>
+        </div>
+
+        <div class="slot-machine">
+            <div class="reels-container">
+                <div class="reel" id="reel1">🍒</div>
+                <div class="reel" id="reel2">🍋</div>
+                <div class="reel" id="reel3">🍒</div>
+                <div class="reel" id="reel4">💎</div>
+                <div class="reel" id="reel5">🍒</div>
+            </div>
+        </div>
+
+        <div class="payout-display">
+            <div class="payout-label">Total Payout</div>
+            <div class="payout-amount" id="payoutAmount">€24.50</div>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-card">
+                <div class="stat-label">Bet Amount</div>
+                <div class="stat-value">€2.50</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Multiplier</div>
+                <div class="stat-value">9.8x</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Lines Won</div>
+                <div class="stat-value">3</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Spin Time</div>
+                <div class="stat-value">2.3s</div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button class="control-button primary" onclick="replayGame()">Replay</button>
+            <button class="control-button secondary" onclick="showDetails()">Details</button>
+            <button class="control-button secondary" onclick="shareReplay()">Share</button>
+        </div>
+
+        <div class="registration-cta">
+            <h3 class="cta-title">Want to Play for Real?</h3>
+            <p class="cta-description">Join now and get a 200% welcome bonus + 100 free spins!</p>
+            <button class="cta-button" onclick="showModal()">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registrationModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal()">&times;</button>
+            <h3 class="modal-title">Create Account</h3>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" required>
+                </div>
+                <button type="submit" class="submit-button">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Game functions
+        function replayGame() {
+            const reels = document.querySelectorAll('.reel');
+            const symbols = ['🍒', '🍋', '🍊', '💎', '⭐', '🔔', '💰'];
+            
+            reels.forEach((reel, index) => {
+                setTimeout(() => {
+                    let spins = 0;
+                    const spinInterval = setInterval(() => {
+                        reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                        spins++;
+                        if (spins >= 10 + index * 5) {
+                            clearInterval(spinInterval);
+                            // Set final result
+                            if (index === 0 || index === 2 || index === 4) {
+                                reel.textContent = '🍒';
+                            } else if (index === 1) {
+                                reel.textContent = '🍋';
+                            } else {
+                                reel.textContent = '💎';
+                            }
+                        }
+                    }, 100);
+                }, index * 200);
+            });
+        }
+
+        function showDetails() {
+            alert('Game details would be displayed here');
+        }
+
+        function shareReplay() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out my slot machine win!',
+                    text: 'I just won €24.50 on this slot machine!',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Replay link copied to clipboard!');
+            }
+        }
+
+        // Modal functions
+        function showModal() {
+            document.getElementById('registrationModal').classList.add('show');
+        }
+
+        function hideModal() {
+            document.getElementById('registrationModal').classList.remove('show');
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration functionality would be implemented here');
+            hideModal();
+        });
+
+        // Close modal on outside click
+        document.getElementById('registrationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideModal();
+            }
+        });
+
+        // Auto-replay on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(replayGame, 1000);
+        });
+    </script>
+</body>
+</html>

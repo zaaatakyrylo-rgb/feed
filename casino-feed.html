@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎰 Royal Casino Feed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            position: fixed;
+            width: 100vw;
+        }
+
+        /* Main Container */
+        .feed-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Video Items */
+        .video-item {
+            height: 100vh;
+            position: relative;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Header */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffd700;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+        }
+
+        .auth-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Video Content */
+        .video-content {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        /* Casino Game Displays */
+        .casino-game {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95%;
+            max-width: 900px;
+            background: rgba(0,0,0,0.8);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,215,0,0.3);
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .reels {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .reel {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: spin 2s linear infinite;
+        }
+
+        .reel:nth-child(2) { animation-delay: 0.2s; }
+        .reel:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes spin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .win-amount {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #10b981;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(16,185,129,0.5);
+        }
+
+        .round-info {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+
+        /* Welcome Bonus Specific */
+        .bonus-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .bonus-text {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 15px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+            to { text-shadow: 0 0 30px rgba(255,215,0,0.8), 0 0 40px rgba(255,215,0,0.6); }
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        /* Right Side Controls */
+        .side-controls {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 500;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        /* Comments */
+        .comments-section {
+            position: absolute;
+            bottom: 160px;
+            left: 20px;
+            right: 100px;
+            max-height: 200px;
+            overflow: hidden;
+            z-index: 400;
+        }
+
+        .comment {
+            background: rgba(0,0,0,0.05);
+            margin-bottom: 6px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            backdrop-filter: blur(1px);
+            animation: slideIn 0.5s ease-out;
+            max-width: 75%;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .comment-user {
+            font-weight: 600;
+            color: #ffd700;
+            font-size: 0.7rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .comment-text {
+            color: #fff;
+            font-size: 0.8rem;
+            margin-top: 1px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+        }
+
+        /* Share Section */
+        .share-section {
+            position: absolute;
+            bottom: 110px;
+            left: 20px;
+            right: 100px;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .share-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #000;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .share-info {
+            flex: 1;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.8rem;
+        }
+
+        .share-username {
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        /* Register CTA */
+        .register-cta {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            text-align: center;
+            z-index: 450;
+        }
+
+        .register-cta-btn {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+            width: 100%;
+        }
+
+        .register-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+        }
+
+        .register-cta-text {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 5px;
+        }
+
+        /* Reactions */
+        .reactions {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 300;
+        }
+
+        .reaction {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { 
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            15% { 
+                opacity: 1;
+                transform: translateY(-50px) scale(1);
+            }
+            85% { 
+                opacity: 1;
+                transform: translateY(-200px) scale(1.2);
+            }
+            100% { 
+                opacity: 0;
+                transform: translateY(-300px) scale(0.8);
+            }
+        }
+
+        /* Bottom Info */
+        .bottom-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 100px;
+            z-index: 400;
+        }
+
+        .video-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .video-description {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255,215,0,0.3);
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .switch-modal {
+            text-align: center;
+            margin-top: 15px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .switch-link {
+            color: #ffd700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .scroll-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-dot.active {
+            background: #ffd700;
+            transform: scale(1.5);
+        }
+
+        /* Responsive adjustments for larger iframe */
+        @media (max-width: 768px) {
+            .casino-game {
+                width: 98%;
+                height: 80vh;
+                padding: 15px;
+            }
+            
+            .casino-game iframe {
+                height: 70vh !important;
+                min-height: 400px !important;
+                max-height: 600px !important;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .casino-game {
+                height: 90vh;
+            }
+            
+            .casino-game iframe {
+                height: 80vh !important;
+                min-height: 350px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- App Header -->
+    <div class="app-header">
+        <div class="logo">
+            <span>🎰</span>
+            <span>ROYAL CASINO</span>
+        </div>
+        <div class="auth-buttons">
+            <button class="auth-btn login-btn" onclick="openLoginModal()">Sign In</button>
+            <button class="auth-btn signup-btn" onclick="openRegisterModal()">Sign Up</button>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-dot active"></div>
+        <div class="scroll-dot"></div>
+        <div class="scroll-dot"></div>
+    </div>
+
+    <!-- Main Feed Container -->
+    <div class="feed-container" id="feedContainer">
+        
+        <!-- Video 1: Big Win Replay -->
+        <div class="video-item" data-video="1">
+            <div class="video-content">
+                <div class="casino-game">
+                    <iframe 
+                        src="https://www.pplink.social/mgIKQqRHJR"
+                        width="100%" 
+                        height="75vh"
+                        frameborder="0"
+                        allowfullscreen
+                        allow="autoplay; encrypted-media; fullscreen"
+                        style="border-radius: 15px; background: #000; min-height: 500px; max-height: 800px;">
+                    </iframe>
+                </div>
+                
+                <div class="register-cta">
+                    <button class="register-cta-btn" onclick="openRegisterModal()">Join & Play Now</button>
+                    
+                </div>
+                
+                <div class="side-controls">
+                    <button class="control-btn" onclick="triggerReaction('❤️')">❤️</button>
+                    <button class="control-btn" onclick="triggerReaction('🔥')">🔥</button>
+                    <button class="control-btn" onclick="triggerReaction('💰')">💰</button>
+                    <button class="control-btn" onclick="triggerReaction('🎰')">🎰</button>
+                </div>
+                
+                <div class="share-section">
+                    <div class="share-avatar" id="avatar1">K</div>
+                    <div class="share-info">
+                        <div class="share-username" id="username1">King****27</div>
+                        <div>shared this win</div>
+                    </div>
+                </div>
+                <div class="comments-section" id="comments1"></div>
+                <div class="reactions" id="reactions1"></div>
+                
+
+            </div>
+        </div>
+
+        <!-- Video 2: Welcome Bonus -->
+        <div class="video-item" data-video="2">
+            <div class="video-content bonus-content">
+                <div class="casino-game">
+                    <div class="bonus-text">200%</div>
+                    <div class="game-title">WELCOME BONUS</div>
+                    <div style="font-size: 1.2rem; color: #fff; margin-bottom: 20px;">+ 100 FREE SPINS</div>
+                    <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-bottom: 30px;">
+                        🎁 New players only<br>
+                        🎰 Valid on all slots<br>
+                        ⭐ No wagering requirements
+                    </div>
+                    <button class="cta-button" onclick="openRegisterModal()">CLAIM NOW</button>
+                </div>
+                
+                <div class="side-controls">
+                    <button class="control-btn" onclick="triggerReaction('🎁')">🎁</button>
+                    <button class="control-btn" onclick="triggerReaction('💎')">💎</button>
+                    <button class="control-btn" onclick="triggerReaction('⭐')">⭐</button>
+                    <button class="control-btn" onclick="triggerReaction('🚀')">🚀</button>
+                </div>
+                
+                <div class="share-section">
+                    <div class="share-avatar" id="avatar2">R</div>
+                    <div class="share-info">
+                        <div class="share-username" id="username2">Royal****89</div>
+                        <div>shared this bonus</div>
+                    </div>
+                </div>
+                <div class="comments-section" id="comments2"></div>
+                <div class="reactions" id="reactions2"></div>
+                
+
+            </div>
+        </div>
+
+        <!-- Video 3: Another Big Win -->
+        <div class="video-item" data-video="3">
+            <div class="video-content">
+                <div class="casino-game">
+                    <iframe 
+                        src="https://www.pplink.social/mgIKQqRHJR"
+                        width="100%" 
+                        height="75vh"
+                        frameborder="0"
+                        allowfullscreen
+                        allow="autoplay; encrypted-media; fullscreen"
+                        style="border-radius: 15px; background: #000; min-height: 500px; max-height: 800px;">
+                    </iframe>
+                </div>
+                
+                <div class="register-cta">
+                    <button class="register-cta-btn" onclick="openRegisterModal()">Join & Play Now</button>
+                    
+                </div>
+                
+                <div class="side-controls">
+                    <button class="control-btn" onclick="triggerReaction('🍀')">🍀</button>
+                    <button class="control-btn" onclick="triggerReaction('🎉')">🎉</button>
+                    <button class="control-btn" onclick="triggerReaction('💯')">💯</button>
+                    <button class="control-btn" onclick="triggerReaction('⚡')">⚡</button>
+                </div>
+                
+                <div class="share-section">
+                    <div class="share-avatar" id="avatar3">L</div>
+                    <div class="share-info">
+                        <div class="share-username" id="username3">Lucky****42</div>
+                        <div>shared this replay</div>
+                    </div>
+                </div>
+                <div class="comments-section" id="comments3"></div>
+                <div class="reactions" id="reactions3"></div>
+                
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            <div class="modal-header">
+                <div class="modal-title">Welcome Back!</div>
+                <div style="color: rgba(255,255,255,0.7);">Sign in to your account</div>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="form-button">Sign In</button>
+            </form>
+            <div class="switch-modal">
+                Don't have an account? <span class="switch-link" onclick="switchModal('loginModal', 'registerModal')">Sign up here</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            <div class="modal-header">
+                <div class="modal-title">Join Royal Casino!</div>
+                <div style="color: rgba(255,255,255,0.7);">Create your account and start winning</div>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required placeholder="Create a password">
+                </div>
+                <button type="submit" class="form-button">Create Account</button>
+            </form>
+            <div class="switch-modal">
+                Already have an account? <span class="switch-link" onclick="switchModal('registerModal', 'loginModal')">Sign in here</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample comments data for each video
+        const commentsData = {
+            1: [
+                { user: "CryptoKing", text: "HOLY MOLY! That's insane! 🤯" },
+                { user: "SlotQueen", text: "Best win I've seen today!" },
+                { user: "LuckyGamer", text: "How did you get triple diamonds?!" },
+                { user: "BigWinner", text: "I need this luck in my life 🍀" },
+                { user: "CasinoFan", text: "Sweet Bonanza is the GOAT! 🐐" },
+                { user: "RoyalPlayer", text: "Time to try this game!" }
+            ],
+            2: [
+                { user: "NewPlayer123", text: "Is this offer real?! 😱" },
+                { user: "BonusHunter", text: "200% is massive! Signing up now" },
+                { user: "CasinoVet", text: "Best welcome bonus I've seen" },
+                { user: "FreeSpinFan", text: "100 free spins?! Yes please! 🎰" },
+                { user: "RoyalMember", text: "Royal Casino never disappoints" },
+                { user: "SlotLover", text: "Already claimed mine! 💰" }
+            ],
+            3: [
+                { user: "PragmaticFan", text: "Another epic Pragmatic round! 🎰" },
+                { user: "ReplayHunter", text: "Love watching these replays!" },
+                { user: "LuckyStreak", text: "Pragmatic always delivers! 🔥" },
+                { user: "SlotMaster", text: "Teaching us how it's done!" },
+                { user: "WinHunter", text: "These features are insane! ✨" },
+                { user: "CasinoLegend", text: "GG! Amazing round 🎉" }
+            ]
+        };
+
+        let currentVideo = 1;
+        let commentIntervals = {};
+
+        // Initialize app
+        function initApp() {
+            setupScrolling();
+            startComments();
+            setupForms();
+            generateRandomUserData();
+        }
+
+        // Generate random user data for share sections
+        function generateRandomUserData() {
+            const names = ['King', 'Royal', 'Lucky', 'Crypto', 'Mega', 'Epic', 'Gold', 'Star', 'Fire', 'Cash'];
+            const avatarColors = [
+                'linear-gradient(135deg, #ffd700, #ffed4e)',
+                'linear-gradient(135deg, #10b981, #34d399)', 
+                'linear-gradient(135deg, #8b5cf6, #a78bfa)',
+                'linear-gradient(135deg, #f59e0b, #fbbf24)',
+                'linear-gradient(135deg, #ef4444, #f87171)'
+            ];
+            
+            for (let i = 1; i <= 3; i++) {
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                const randomNum = Math.floor(Math.random() * 99) + 10;
+                const maskedName = `${randomName}****${randomNum}`;
+                const randomColor = avatarColors[Math.floor(Math.random() * avatarColors.length)];
+                
+                document.getElementById(`username${i}`).textContent = maskedName;
+                document.getElementById(`avatar${i}`).textContent = randomName[0];
+                document.getElementById(`avatar${i}`).style.background = randomColor;
+            }
+        }
+
+        // Setup smooth scrolling between videos
+        function setupScrolling() {
+            const container = document.getElementById('feedContainer');
+            const dots = document.querySelectorAll('.scroll-dot');
+            
+            container.addEventListener('scroll', () => {
+                const scrollTop = container.scrollTop;
+                const videoHeight = window.innerHeight;
+                const newVideo = Math.round(scrollTop / videoHeight) + 1;
+                
+                if (newVideo !== currentVideo) {
+                    currentVideo = newVideo;
+                    updateScrollIndicator();
+                    stopAllComments();
+                    startComments();
+                }
+            });
+        }
+
+        // Update scroll indicator
+        function updateScrollIndicator() {
+            const dots = document.querySelectorAll('.scroll-dot');
+            dots.forEach((dot, index) => {
+                if (index + 1 === currentVideo) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Start comments for current video
+        function startComments() {
+            const comments = commentsData[currentVideo];
+            if (!comments) return;
+            
+            let commentIndex = 0;
+            
+            // Add initial comments
+            setTimeout(() => addComment(comments[0], currentVideo), 1000);
+            setTimeout(() => addComment(comments[1], currentVideo), 2000);
+            
+            // Set interval for ongoing comments
+            commentIntervals[currentVideo] = setInterval(() => {
+                commentIndex = (commentIndex + 2) % comments.length;
+                addComment(comments[commentIndex], currentVideo);
+                
+                if (commentIndex + 1 < comments.length) {
+                    setTimeout(() => {
+                        addComment(comments[commentIndex + 1], currentVideo);
+                    }, 2000);
+                }
+            }, 6000);
+        }
+
+        // Stop all comment intervals
+        function stopAllComments() {
+            Object.values(commentIntervals).forEach(interval => clearInterval(interval));
+            commentIntervals = {};
+        }
+
+        // Add comment to video
+        function addComment(commentData, videoNum) {
+            const commentsContainer = document.getElementById(`comments${videoNum}`);
+            if (!commentsContainer) return;
+            
+            const comment = document.createElement('div');
+            comment.className = 'comment';
+            comment.innerHTML = `
+                <div class="comment-user">${commentData.user}</div>
+                <div class="comment-text">${commentData.text}</div>
+            `;
+            
+            commentsContainer.appendChild(comment);
+            
+            // Remove old comments
+            if (commentsContainer.children.length > 6) {
+                commentsContainer.removeChild(commentsContainer.firstChild);
+            }
+        }
+
+        // Trigger reaction
+        function triggerReaction(emoji) {
+            const reactionsContainer = document.getElementById(`reactions${currentVideo}`);
+            if (!reactionsContainer) return;
+            
+            const reaction = document.createElement('div');
+            reaction.className = 'reaction';
+            reaction.textContent = emoji;
+            
+            // Random position
+            reaction.style.left = (Math.random() * 70 + 15) + '%';
+            reaction.style.top = (Math.random() * 20 + 70) + '%';
+            
+            reactionsContainer.appendChild(reaction);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (reaction.parentNode) {
+                    reaction.parentNode.removeChild(reaction);
+                }
+            }, 3000);
+        }
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchModal(from, to) {
+            closeModal(from);
+            setTimeout(() => {
+                document.getElementById(to).classList.add('active');
+            }, 300);
+        }
+
+        // Setup form handling
+        function setupForms() {
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Login successful! Welcome back! 🎰');
+                closeModal('loginModal');
+            });
+
+            document.getElementById('registerForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Account created! Welcome to Royal Casino! 🎉\nYour 200% bonus + 100 free spins are waiting!');
+                closeModal('registerModal');
+            });
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Auto-trigger some reactions for demo
+        setInterval(() => {
+            if (Math.random() < 0.3) {
+                const reactions = ['❤️', '🔥', '💰', '🎰', '🎉', '💎', '⭐', '🍀'];
+                triggerReaction(reactions[Math.floor(Math.random() * reactions.length)]);
+            }
+        }, 3000);
+
+        console.log('🎰 Royal Casino Feed Loaded! Everything is working! ✨');
+    </script>
+</body>
+</html>

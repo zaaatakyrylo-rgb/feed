@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round 67228041019190 - Direct Link</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles */
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .round-badge {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: var(--text-white);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        .options {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .option-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .option-card:hover {
+            background: #2a2a2a;
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .option-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+        }
+
+        .option-description {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .auto-redirect {
+            background: var(--border-light);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .countdown {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .round-badge {
+                font-size: 1.2rem;
+                padding: 12px 24px;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="round-badge">🎰 Round 67228041019190</div>
+        
+        <h1 class="title">Choose Your View</h1>
+        <p class="subtitle">Select the best layout for your device</p>
+
+        <div class="options">
+            <a href="mobile-vertical.html" class="option-card">
+                <div class="option-title">📱 Mobile Vertical</div>
+                <div class="option-description">Perfect for phones in portrait mode. Header, widget, and footer layout.</div>
+            </a>
+
+            <a href="mobile-horizontal.html" class="option-card">
+                <div class="option-title">📱 Mobile Horizontal</div>
+                <div class="option-description">Optimized for phones in landscape mode. Minimal UI for maximum viewing.</div>
+            </a>
+
+            <a href="embed.html" class="option-card">
+                <div class="option-title">🖥️ Desktop View</div>
+                <div class="option-description">Full desktop experience with side panels and detailed information.</div>
+            </a>
+
+            <a href="widget.html?roundId=67228041019190" class="option-card">
+                <div class="option-title">🔧 Widget Only</div>
+                <div class="option-description">Just the casino replay widget without any additional UI elements.</div>
+            </a>
+        </div>
+
+        <div class="auto-redirect">
+            <strong>Auto-redirecting to mobile vertical in <span class="countdown" id="countdown">10</span> seconds...</strong>
+            <br>
+            <small>Click any option above to cancel auto-redirect</small>
+        </div>
+    </div>
+
+    <script>
+        let countdown = 10;
+        let redirectTimer;
+        let userInteracted = false;
+
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0 && !userInteracted) {
+                window.location.href = 'mobile-vertical.html';
+                return;
+            }
+            
+            countdown--;
+        }
+
+        function startCountdown() {
+            updateCountdown();
+            redirectTimer = setInterval(updateCountdown, 1000);
+        }
+
+        function stopCountdown() {
+            userInteracted = true;
+            clearInterval(redirectTimer);
+            document.querySelector('.auto-redirect').style.display = 'none';
+        }
+
+        // Stop countdown on any user interaction
+        document.addEventListener('click', stopCountdown);
+        document.addEventListener('keydown', stopCountdown);
+        document.addEventListener('scroll', stopCountdown);
+
+        // Start countdown
+        startCountdown();
+
+        // Auto-detect best layout based on device
+        function detectBestLayout() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const isPortrait = window.innerHeight > window.innerWidth;
+            
+            if (isMobile) {
+                return isPortrait ? 'mobile-vertical.html' : 'mobile-horizontal.html';
+            } else {
+                return 'embed.html';
+            }
+        }
+
+        console.log('🎰 Direct Link for Round 67228041019190');
+        console.log('Best layout detected:', detectBestLayout());
+    </script>
+</body>
+</html>

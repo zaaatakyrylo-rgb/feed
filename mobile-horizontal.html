@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Casino Feed - 2 Pragmatic Rounds + Welcome Bonus</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles for mobile horizontal layout */
+        body {
+            overflow: hidden;
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Casino Header */
+        .casino-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)); }
+            100% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9)); }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #fff;
+            opacity: 0.9;
+            letter-spacing: 2px;
+            margin-top: -2px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .auth-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            min-width: 70px;
+        }
+
+        .sign-in-btn {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sign-up-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+            border: 2px solid transparent;
+        }
+
+        /* Widget Container */
+        .widget-container {
+            flex: 1;
+            position: relative;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .widget-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Video Counter */
+        .video-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: rgba(25, 118, 210, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 10px 16px;
+            border-radius: 24px;
+            font-size: 0.875rem;
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 6px rgba(25, 118, 210, 0.3), 0 1px 3px rgba(0, 0, 0, 0.12);
+            animation: fadeInScale 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Swipe Indicators */
+        .swipe-indicators {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .swipe-indicator {
+            width: 4px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.24);
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .swipe-indicator.active {
+            background: rgba(25, 118, 210, 0.8);
+            box-shadow: 0 0 8px rgba(25, 118, 210, 0.4);
+            width: 5px;
+        }
+
+        .swipe-indicator::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: #1976d2;
+            transition: height 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 0 4px rgba(25, 118, 210, 0.6);
+        }
+
+        .swipe-indicator.progress::after {
+            height: 100%;
+        }
+
+        /* Swipe Hint */
+        .swipe-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1002;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .swipe-hint.show {
+            opacity: 1;
+            animation: swipeHintFade 3s ease-in-out;
+        }
+
+        .swipe-hint-text {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .swipe-hint-icon {
+            font-size: 1.5rem;
+            animation: swipeHintBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes swipeHintFade {
+            0%, 100% { opacity: 0; }
+            20%, 80% { opacity: 1; }
+        }
+
+        @keyframes swipeHintBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Playlist Controls */
+        .playlist-controls {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .playlist-controls.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .playlist-btn {
+            background: rgba(30, 30, 30, 0.9);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            min-height: 40px;
+        }
+
+        .playlist-btn:hover {
+            background: rgba(60, 60, 60, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Registration CTA */
+        .registration-cta {
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            position: relative;
+        }
+        
+        .registration-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(25, 118, 210, 0.5), transparent);
+        }
+
+        /* Friend Author Display */
+        .friend-author-inline {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 0 20px;
+            margin: 0 16px;
+            border-radius: 16px;
+            font-size: 0.875rem;
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            overflow: hidden;
+            height: 0;
+            opacity: 0;
+            margin-bottom: 0;
+            z-index: 800;
+            position: relative;
+        }
+
+        .friend-author-inline.show {
+            height: auto;
+            opacity: 1;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            animation: fadeInSlide 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .friend-author-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(25, 118, 210, 0.5);
+            flex-shrink: 0;
+            position: relative;
+            background: linear-gradient(135deg, #1976d2, #1565c0);
+        }
+
+        .friend-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .friend-avatar-img:not([src]), .friend-avatar-img[src=""] {
+            display: none;
+        }
+
+        .friend-author-text {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.2;
+        }
+
+        .friend-author-name {
+            color: #1976d2;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInSlide {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Comments Overlay */
+        .comments-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 900;
+            overflow: hidden;
+            display: none;
+        }
+
+        .live-comments {
+            position: absolute;
+            bottom: 260px;
+            left: 16px;
+            right: 80px;
+            max-height: 250px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 950;
+        }
+
+        .comment-item {
+            background: none;
+            border-radius: 12px;
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            animation: slideInComment 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            opacity: 0;
+            transform: translateX(-30px);
+            max-width: 75%;
+            word-wrap: break-word;
+            position: relative;
+            z-index: 951;
+            isolation: isolate;
+        }
+
+        .comment-item.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .comment-item.fade-out {
+            animation: fadeOutComment 0.8s ease-in-out forwards;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .comment-avatar {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .comment-username {
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: #ffffff;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .comment-text {
+            font-size: 0.75rem;
+            color: #ffffff;
+            line-height: 1.2;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .floating-reactions {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .reaction-item {
+            position: absolute;
+            font-size: 24px;
+            animation: floatReaction 3s ease-out forwards;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 901;
+        }
+
+        @keyframes slideInComment {
+            0% { opacity: 0; transform: translateX(-30px) scale(0.9); }
+            100% { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        @keyframes fadeOutComment {
+            0% { opacity: 1; transform: translateX(0) scale(1); }
+            100% { opacity: 0; transform: translateX(-20px) scale(0.95); }
+        }
+
+        @keyframes floatReaction {
+            0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+            15% { opacity: 1; transform: translateY(-20px) scale(1) rotate(-5deg); }
+            85% { opacity: 1; transform: translateY(-150px) scale(1.2) rotate(5deg); }
+            100% { opacity: 0; transform: translateY(-200px) scale(0.8) rotate(10deg); }
+        }
+
+        /* Responsive */
+        @media (orientation: portrait) {
+            .casino-header { padding: 15px 20px; }
+            .logo-main { font-size: 1.5rem; }
+            .auth-btn { padding: 10px 18px; font-size: 0.85rem; }
+        }
+
+        @media (orientation: landscape) and (max-height: 500px) {
+            .casino-header { padding: 8px 12px; }
+            .logo-icon { font-size: 1.5rem; }
+            .logo-main { font-size: 1.2rem; }
+            .logo-sub { font-size: 0.6rem; }
+            .auth-btn { padding: 6px 12px; font-size: 0.75rem; min-width: 60px; }
+            .video-counter { top: 15px; right: 15px; font-size: 0.7rem; padding: 4px 8px; }
+            .registration-cta { padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container" id="mobileContainer">
+        <!-- Sticky Header -->
+        <div class="casino-header page-header">
+            <div class="header-logo">
+                <div class="logo-icon">🎰</div>
+                <div class="logo-text">
+                    <span class="logo-main">ROYAL</span>
+                    <span class="logo-sub">CASINO</span>
+                </div>
+            </div>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-secondary auth-btn sign-in-btn" id="signInBtn">Sign In</button>
+                <button class="btn btn-gold auth-btn sign-up-btn" id="signUpBtn">Sign Up</button>
+            </div>
+        </div>
+
+        <!-- Widget Container -->
+        <div class="widget-container">
+            <iframe 
+                class="widget-frame" 
+                id="widgetFrame"
+                src=""
+                title="Casino Replay Widget"
+                allowfullscreen
+            ></iframe>
+            
+            <!-- Video Counter -->
+            <div class="video-counter" id="videoCounter">1 / 3</div>
+            
+            <!-- Swipe Indicators -->
+            <div class="swipe-indicators" id="swipeIndicators">
+                <div class="swipe-indicator active"></div>
+                <div class="swipe-indicator"></div>
+                <div class="swipe-indicator"></div>
+            </div>
+            
+            <!-- Swipe Hint -->
+            <div class="swipe-hint" id="swipeHint">
+                <div class="swipe-hint-text">Swipe up/down to browse replays</div>
+                <div class="swipe-hint-icon">↕️</div>
+            </div>
+            
+            <!-- Playlist Controls -->
+            <div class="playlist-controls" id="playlistControls">
+                <button class="playlist-btn btn" id="clearPlaylistBtn">Clear All</button>
+                <button class="playlist-btn btn" id="addRandomBtn">Add Random</button>
+            </div>
+            
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <!-- Comments and Reactions Overlay -->
+        <div class="comments-overlay" id="commentsOverlay">
+            <!-- Live Comments Stream -->
+            <div class="live-comments" id="liveComments">
+                <!-- Comments will be dynamically generated here -->
+            </div>
+            
+            <!-- Floating Reactions -->
+            <div class="floating-reactions" id="floatingReactions">
+                <!-- Reactions will be dynamically generated here -->
+            </div>
+        </div>
+
+        <!-- Friend Author Display (Inline) -->
+        <div class="friend-author-inline" id="friendAuthor">
+            <div class="friend-author-avatar">
+                <img class="friend-avatar-img" src="" alt="Friend Avatar">
+            </div>
+            <div class="friend-author-text">
+                Shared by <span class="friend-author-name" id="friendName">Alex</span>
+            </div>
+        </div>
+
+        <!-- Registration CTA -->
+        <div class="registration-cta">
+            <button class="btn btn-accent w-full" id="registrationCTA">
+                <span class="cta-text">Join Now & Play</span>
+                <span class="cta-subtitle">Get your welcome bonus!</span>
+            </button>
+        </div>
+
+        <!-- Mobile Footer -->
+        <div class="mobile-footer page-footer">
+            <div class="footer-content">
+                <div class="round-info">
+                    <div class="status-indicator"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal registration-modal" id="registrationModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Join the Action!</h2>
+                <button class="modal-close" id="closeModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Create your account and start playing with exclusive bonuses!</p>
+                <form class="form" id="registrationForm">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input class="form-input" type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input class="form-input" type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">
+                        <span>Create Account</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p class="terms-text">By creating an account, you agree to our Terms of Service and Privacy Policy.</p>
+                    <p class="switch-modal-text">Already have an account? <a href="#" id="switchToLogin" class="switch-link">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal login-modal" id="loginModal">
+        <div class="modal-overlay" id="loginModalOverlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Welcome Back!</h2>
+                <button class="modal-close" id="closeLoginModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Sign in to your account and continue playing!</p>
+                <form class="form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <input class="form-input" type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input class="form-input" type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">
+                        <span>Sign In</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p class="switch-modal-text">Don't have an account? <a href="#" id="switchToRegister" class="switch-link">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+    <script>
+        // Comments and Reactions System for Mobile Horizontal
+        let commentsEnabled = true;
+        let reactionsEnabled = true;
+        let commentIndex = 0;
+        let reactionIndex = 0;
+        
+        // Sample comment data
+        const sampleComments = [
+            { username: "CasinoKing", text: "Wow! Amazing win! 🎰", avatar: "🎲" },
+            { username: "LuckyPlayer", text: "That's a huge payout!", avatar: "💰" },
+            { username: "SlotMaster", text: "How did you get this bonus?", avatar: "🎰" },
+            { username: "BigWinner", text: "I love this game! 🔥", avatar: "🎯" },
+            { username: "CasinoFan", text: "Best replay ever!", avatar: "⭐" },
+            { username: "GamePro", text: "What's your strategy?", avatar: "🎮" },
+            { username: "RealPlayer", text: "This is insane! 😱", avatar: "💎" },
+            { username: "SlotLover", text: "Can't believe this happened!", avatar: "🍀" }
+        ];
+        
+        // Sample reactions
+        const reactions = ['❤️', '😍', '🔥', '💰', '🎰', '⭐', '🎯', '💎', '🍀', '😱'];
+        
+        // Generate random comment
+        function generateComment() {
+            if (!commentsEnabled) return;
+            
+            const comment = sampleComments[commentIndex % sampleComments.length];
+            commentIndex++;
+            
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment-item';
+            commentElement.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-avatar">${comment.avatar}</div>
+                    <span class="comment-username">${comment.username}</span>
+                </div>
+                <div class="comment-text">${comment.text}</div>
+            `;
+            
+            const commentsContainer = document.getElementById('liveComments');
+            if (commentsContainer) {
+                commentsContainer.appendChild(commentElement);
+                
+                // Animate in
+                setTimeout(() => commentElement.classList.add('show'), 50);
+                
+                // Remove old comments
+                if (commentsContainer.children.length > 8) {
+                    const oldComment = commentsContainer.firstElementChild;
+                    oldComment.classList.add('fade-out');
+                    setTimeout(() => oldComment.remove(), 800);
+                }
+            }
+        }
+        
+        // Generate random reaction
+        function generateReaction() {
+            if (!reactionsEnabled) return;
+            
+            const reaction = reactions[Math.floor(Math.random() * reactions.length)];
+            const reactionElement = document.createElement('div');
+            reactionElement.className = 'reaction-item';
+            reactionElement.textContent = reaction;
+            
+            // Random position
+            const x = Math.random() * 60 + 20; // 20-80% from left
+            const startY = Math.random() * 20 + 70; // 70-90% from top
+            
+            reactionElement.style.left = x + '%';
+            reactionElement.style.top = startY + '%';
+            
+            const reactionsContainer = document.getElementById('floatingReactions');
+            if (reactionsContainer) {
+                reactionsContainer.appendChild(reactionElement);
+                
+                // Animate
+                setTimeout(() => reactionElement.style.opacity = '1', 50);
+                
+                // Remove after animation
+                setTimeout(() => reactionElement.remove(), 3000);
+            }
+        }
+        
+        // Start comments and reactions when page loads
+        function startSocialFeatures() {
+            // Show the comments overlay
+            const commentsOverlay = document.getElementById('commentsOverlay');
+            if (commentsOverlay) {
+                commentsOverlay.style.display = 'block';
+            }
+            
+            // Generate initial comments
+            setTimeout(() => generateComment(), 1000);
+            setTimeout(() => generateComment(), 2000);
+            setTimeout(() => generateComment(), 3000);
+            
+            // Generate reactions
+            setTimeout(() => generateReaction(), 1500);
+            setTimeout(() => generateReaction(), 2500);
+            
+            // Set intervals for ongoing generation
+            setInterval(() => {
+                if (Math.random() < 0.7) { // 70% chance to generate comment
+                    generateComment();
+                }
+            }, 4000);
+            
+            setInterval(() => {
+                if (Math.random() < 0.8) { // 80% chance to generate reaction
+                    generateReaction();
+                }
+            }, 2000);
+        }
+        
+        // Initialize social features when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startSocialFeatures);
+        } else {
+            startSocialFeatures();
+        }
+        
+        // Add click handler for generating reactions on demand
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.widget-container')) {
+                generateReaction();
+            }
+        });
+        
+        console.log('🎰 Mobile Horizontal with Social Features Loaded!');
+    </script>
+</body>
+</html>

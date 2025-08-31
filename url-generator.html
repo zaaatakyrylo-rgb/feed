@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Replay URL Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles */
+        body {
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .url-section {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+        }
+
+        .url-section h2 {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .url-box {
+            background: var(--bg-black);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-medium);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn {
+            background: var(--border-light);
+            border: none;
+            color: var(--text-white);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all var(--transition-normal);
+        }
+
+        .copy-btn:hover {
+            background: var(--border-medium);
+        }
+
+        .copy-btn.copied {
+            background: var(--accent-green);
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .input-section {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-gray);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-black);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-sm);
+            color: var(--text-white);
+            font-size: 0.9rem;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            border: none;
+            color: var(--text-white);
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎰 Casino Replay URL Generator</h1>
+
+        <!-- Direct Smart Link for Round 67228041019190 -->
+        <div class="url-section">
+            <h2>🎯 Smart Direct Link for Round <span class="highlight">67228041019190</span></h2>
+            <div class="url-box" id="directLinkUrl">Loading...</div>
+            <button class="copy-btn" onclick="copyText('directLinkUrl', this)">Copy URL</button>
+            <div class="description">
+                <strong>🌟 RECOMMENDED: Auto-detects device and orientation</strong> - Shows layout options and auto-redirects to the best view. 
+                Perfect for sharing as it adapts to any device.
+            </div>
+        </div>
+
+        <!-- Mobile Vertical URL for Round 67228041019190 -->
+        <div class="url-section">
+            <h2>📱 Mobile Vertical URL for Round <span class="highlight">67228041019190</span></h2>
+            <div class="url-box" id="mobileUrl">Loading...</div>
+            <button class="copy-btn" onclick="copyText('mobileUrl', this)">Copy URL</button>
+            <div class="description">
+                <strong>Mobile-optimized vertical layout</strong> - Perfect for phones in portrait mode. 
+                Auto-loads round 67228041019190 with header, footer, and full-screen widget.
+            </div>
+        </div>
+
+        <!-- Direct URL for Round 67228041019190 -->
+        <div class="url-section">
+            <h2>🖥️ Desktop Layout URL for Round <span class="highlight">67228041019190</span></h2>
+            <div class="url-box" id="directUrl">Loading...</div>
+            <button class="copy-btn" onclick="copyText('directUrl', this)">Copy URL</button>
+            <div class="description">
+                Desktop version with side panels and information. Opens the embedded widget automatically displaying round 67228041019190.
+            </div>
+        </div>
+
+        <!-- Widget URL -->
+        <div class="url-section">
+            <h2>🔧 Widget URL (for embedding)</h2>
+            <div class="url-box" id="widgetUrl">Loading...</div>
+            <button class="copy-btn" onclick="copyText('widgetUrl', this)">Copy URL</button>
+            <div class="description">
+                Direct widget URL that can be embedded in an iframe. Shows round 67228041019190 by default.
+            </div>
+        </div>
+
+        <!-- Custom Round ID Generator -->
+        <div class="input-section">
+            <h2>🎲 Generate URL for Custom Round ID</h2>
+            <div class="input-group">
+                <label for="customRoundId">Round ID:</label>
+                <input type="text" id="customRoundId" placeholder="Enter round ID..." value="67228041019190">
+            </div>
+            <button class="generate-btn" onclick="generateCustomUrl()">Generate Custom URL</button>
+            
+            <div id="customUrlResult" style="display: none; margin-top: 20px;">
+                <h3 style="color: var(--text-gray); margin-bottom: 10px;">Generated URL:</h3>
+                <div class="url-box" id="customUrl"></div>
+                <button class="copy-btn" onclick="copyText('customUrl', this)">Copy URL</button>
+            </div>
+        </div>
+
+        <!-- Usage Instructions -->
+        <div class="url-section">
+            <h2>📖 How to Use</h2>
+            <div class="description">
+                <p><strong>For direct viewing:</strong> Use the "Direct URL" - opens the full embedded page.</p>
+                <p><strong>For iframe embedding:</strong> Use the "Widget URL" in an iframe tag.</p>
+                <p><strong>For custom rounds:</strong> Use the generator above to create URLs for specific round IDs.</p>
+                <br>
+                <p><strong>Example iframe usage:</strong></p>
+                <div class="url-box" style="margin-top: 10px;">
+&lt;iframe src="[Widget URL]" width="900" height="600" frameborder="0"&gt;&lt;/iframe&gt;
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get base URL
+        function getBaseUrl() {
+            return window.location.origin + window.location.pathname.replace('url-generator.html', '');
+        }
+
+        // Initialize URLs
+        function initUrls() {
+            const baseUrl = getBaseUrl();
+            
+            // Set smart direct link URL
+            document.getElementById('directLinkUrl').textContent = baseUrl + 'direct-link.html';
+            
+            // Set mobile vertical URL
+            document.getElementById('mobileUrl').textContent = baseUrl + 'mobile-vertical.html';
+            
+            // Set direct embed URL  
+            document.getElementById('directUrl').textContent = baseUrl + 'embed.html';
+            
+            // Set widget URL
+            document.getElementById('widgetUrl').textContent = baseUrl + 'widget.html?roundId=67228041019190';
+        }
+
+        // Generate custom URL
+        function generateCustomUrl() {
+            const roundId = document.getElementById('customRoundId').value.trim();
+            const baseUrl = getBaseUrl();
+            
+            if (!roundId) {
+                alert('Please enter a round ID');
+                return;
+            }
+            
+            const customUrl = baseUrl + 'widget.html?roundId=' + encodeURIComponent(roundId);
+            document.getElementById('customUrl').textContent = customUrl;
+            document.getElementById('customUrlResult').style.display = 'block';
+        }
+
+        // Copy text to clipboard
+        function copyText(elementId, button) {
+            const text = document.getElementById(elementId).textContent;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    button.textContent = 'Copied!';
+                    button.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        button.textContent = 'Copy URL';
+                        button.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopy(text, button);
+                });
+            } else {
+                fallbackCopy(text, button);
+            }
+        }
+
+        // Fallback copy method
+        function fallbackCopy(text, button) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    button.textContent = 'Copied!';
+                    button.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        button.textContent = 'Copy URL';
+                        button.classList.remove('copied');
+                    }, 2000);
+                } else {
+                    button.textContent = 'Failed';
+                }
+            } catch (err) {
+                console.error('Fallback: Unable to copy', err);
+                button.textContent = 'Failed';
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Handle Enter key in custom round ID input
+        document.getElementById('customRoundId').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateCustomUrl();
+            }
+        });
+
+        // Initialize when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initUrls);
+        } else {
+            initUrls();
+        }
+
+        console.log('🎰 Casino Replay URL Generator Loaded!');
+    </script>
+</body>
+</html>

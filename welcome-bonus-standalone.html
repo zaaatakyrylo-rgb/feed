@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Welcome Bonus - Casino Elite</title>
+    <style>
+        /* ==========================================================================
+           COMPREHENSIVE DESIGN SYSTEM
+           Unified styles for all pages in the casino application
+           ========================================================================== */
+
+        /* CSS Custom Properties (Design Tokens) */
+        :root {
+            /* Primary Colors */
+            --primary-blue: #667eea;
+            --primary-blue-dark: #5a67d8;
+            --primary-blue-light: #7c3aed;
+            --secondary-purple: #764ba2;
+            
+            /* Accent Colors */
+            --accent-gold: #ffd700;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            
+            /* Background Colors */
+            --bg-black: #000000;
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --bg-modal: #1f2937;
+            --bg-overlay: rgba(0, 0, 0, 0.8);
+            --bg-light: #2a2a2a;
+            
+            /* Text Colors */
+            --text-white: #ffffff;
+            --text-light: #f3f4f6;
+            --text-gray: #d1d5db;
+            --text-muted: #9ca3af;
+            --text-dark: #374151;
+            
+            /* Border Colors */
+            --border-light: #374151;
+            --border-medium: #4b5563;
+            --border-dark: #1f2937;
+            
+            /* Typography */
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 50%;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.10);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.3);
+            
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-white);
+            background: var(--bg-black);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                var(--bg-dark);
+            position: relative;
+            animation: backgroundShift 8s ease-in-out infinite;
+        }
+
+        .welcome-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-2xl);
+            border: 1px solid var(--border-light);
+            padding: 2.5rem;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.6s ease forwards;
+            transition: all var(--transition-normal);
+        }
+
+        .welcome-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-title {
+            font-size: 2.75rem;
+            font-weight: 900;
+            color: var(--text-white);
+            margin-bottom: 1.25rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.2s forwards, floatGentle 3s ease-in-out infinite 1s;
+            letter-spacing: -0.025em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .bonus-section {
+            margin: 2rem 0;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.4s forwards;
+        }
+
+        .bonus-amount {
+            font-size: 3.25rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        .bonus-description {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 1.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2563eb 100%);
+            border: none;
+            border-radius: var(--radius-xl);
+            padding: 1.25rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.6s forwards, buttonPulse 2s ease-in-out infinite 2s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+        }
+
+        .cta-button:disabled {
+            background: var(--accent-green) !important;
+            transform: none !important;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3) !important;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 4px 16px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3);
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                background-position: 0% 0%, 100% 100%;
+            }
+            50% {
+                background-position: 100% 100%, 0% 0%;
+            }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 12px 32px rgba(102, 126, 234, 0.6);
+                transform: scale(1.01);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .welcome-card {
+                padding: 2rem;
+                margin: 1rem;
+                max-width: 95%;
+            }
+            
+            .welcome-title {
+                font-size: 2.25rem;
+                margin-bottom: 1rem;
+            }
+            
+            .bonus-amount {
+                font-size: 2.75rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .bonus-description {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .welcome-title {
+                font-size: 1.875rem;
+            }
+            
+            .bonus-amount {
+                font-size: 2.25rem;
+            }
+            
+            .bonus-description {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-card">
+            <h1 class="welcome-title">Welcome Bonus</h1>
+            
+            <div class="bonus-section">
+                <div class="bonus-amount">200% + 100</div>
+                <div class="bonus-description">FREE SPINS</div>
+            </div>
+            
+            <button class="cta-button" id="claimButton">Claim Now</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const claimButton = document.getElementById('claimButton');
+            
+            // Claim button interaction
+            claimButton.addEventListener('click', function() {
+                this.textContent = 'Claimed!';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.textContent = 'Claim Now';
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
